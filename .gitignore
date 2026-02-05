@@ -1,0 +1,26 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+.utmp/
+Assets/_Recovery/
+
+# Visual Studio / Rider
+*.csproj
+*.sln
+.vs/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Packages (keep)
+!Packages/
+!Packages/manifest.json
+!Packages/packages-lock.json
+Builds

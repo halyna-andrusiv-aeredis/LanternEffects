@@ -1,0 +1,25 @@
+#pragma kernel UpdateTrailLantern
+
+struct TrailPoint {
+    float3 position;
+    float timeAlive;
+};
+
+RWStructuredBuffer<TrailPoint> _TrailBuffer;
+float3 _LanternPosition;
+float _DeltaTime;
+int _PointsPerTrail;
+
+[numthreads(64, 1, 1)]
+void UpdateTrailLantern (uint3 id : SV_DispatchThreadID)
+{
+    if (id.x != 0) return;
+
+    for (int i = _PointsPerTrail - 1; i > 0; i--) {
+        _TrailBuffer[i].position = _TrailBuffer[i-1].position;
+        _TrailBuffer[i].timeAlive = _TrailBuffer[i-1].timeAlive + _DeltaTime;
+    }
+
+    _TrailBuffer[0].position = _LanternPosition;
+    _TrailBuffer[0].timeAlive = 0;
+}

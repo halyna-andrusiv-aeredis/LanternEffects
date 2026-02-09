@@ -12,12 +12,10 @@ GameObject:
   - component: {fileID: 7102849319601569842}
   - component: {fileID: 1556108164079857213}
   - component: {fileID: 139012483630085249}
-  - component: {fileID: 7473484252072892599}
-  - component: {fileID: 3125272084571697429}
   - component: {fileID: 5018116519874807695}
   m_Layer: 27
   m_Name: Lantern
-  m_TagString: Untagged
+  m_TagString: Lantern
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -111,44 +109,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7473484252072892599
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 261652685120720540}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 888db7d214d954b48a52d32013e59ea3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  trailCompute: {fileID: 7200000, guid: 044cfa82fafab814b93e910260fb81bd, type: 3}
-  trailMaterial: {fileID: 2100000, guid: e8245726a04aaf944a81bec705ceec8f, type: 2}
-  pointsCount: 512
-  trailWidth: 1
-  stepDistance: 0.02
-  lifeTime: 2
-  fadeStart: 0.2
---- !u!114 &3125272084571697429
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 261652685120720540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0265f5e74734bb19d12f007991c3635, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  trailCompute: {fileID: 7200000, guid: 0981e999d4374264b42a37a3326bd39d, type: 3}
-  trailMaterial: {fileID: 2100000, guid: ffcf1ffe4869445daa7dcece76393f37, type: 2}
-  pointsCount: 100
-  trailWidth: 2
-  stepDistance: 0.05
-  lifeTime: 2
-  totalLanterns: 303
 --- !u!114 &5018116519874807695
 MonoBehaviour:
   m_ObjectHideFlags: 0

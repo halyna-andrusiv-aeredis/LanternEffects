@@ -86,7 +86,7 @@ namespace Kawase
 
                 if (!cameraColor.IsValid()) return;
 
-                // 1. ПОВНОРОЗМІРНА МАСКА (для коректного ZTest)
+                // 1. Mask
                 var fullDesc = rg.GetTextureDesc(cameraColor);
                 fullDesc.name = "Kawase_FullResMask";
                 fullDesc.colorFormat = GraphicsFormat.R8G8B8A8_UNorm;
@@ -99,12 +99,9 @@ namespace Kawase
                 using (var b = rg.AddRasterRenderPass<PassData>("Kawase - Render Mask", out var pd))
                 {
                     var sorting = new SortingSettings(camD.camera) { criteria = SortingCriteria.CommonOpaque };
-    
-                    // Вказуємо основний пас (індекс 0)
+                    
                     var drawingSettings = new DrawingSettings(new ShaderTagId("UniversalForward"), sorting);
-    
-                    // Додаємо інші можливі теги через SetShaderPassName
-                    // Використовуємо індекс i, щоб додати кілька пасів у чергу пошуку
+                    
                     drawingSettings.SetShaderPassName(1, new ShaderTagId("UniversalForwardOnly"));
                     drawingSettings.SetShaderPassName(2, new ShaderTagId("SRPDefaultUnlit"));
                     drawingSettings.SetShaderPassName(3, new ShaderTagId("LightweightForward"));
@@ -117,8 +114,7 @@ namespace Kawase
 
                     b.UseRendererList(pd.rl);
                     b.SetRenderAttachment(fullMask, 0);
-
-                    // Occlusion: використовуємо глибину сцени
+                    
                     if (!_s.seeThroughWalls && cameraDepth.IsValid())
                         b.SetRenderAttachmentDepth(cameraDepth, AccessFlags.Read);
 
@@ -128,7 +124,7 @@ namespace Kawase
                     });
                 }
 
-                // 2. ДАУНСЕМПЛ МАСКИ ДЛЯ БЛЮРУ
+                // 2. Downsample
                 var downDesc = fullDesc;
                 int ds = Mathf.Max(1, _s.downsample);
                 downDesc.width = Mathf.Max(1, downDesc.width / ds);

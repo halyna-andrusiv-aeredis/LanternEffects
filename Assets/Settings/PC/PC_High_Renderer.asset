@@ -138,7 +138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6709f5ab3f11d9b47be57c92c9dacf78, type: 3}
   m_Name: KawaseBlurMagicFeature
   m_EditorClassIdentifier: 
-  m_Active: 0
+  m_Active: 1
   settings:
     kawaseMaterial: {fileID: 2100000, guid: 9420a2ff0875ea643934934fd1619ebe, type: 2}
     maskOverrideMaterial: {fileID: 2100000, guid: f445e3d068af43c458b40b9294fca049, type: 2}

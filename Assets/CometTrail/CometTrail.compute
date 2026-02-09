@@ -1,4 +1,4 @@
-#pragma kernel UpdateTrailComet 
+#pragma kernel UpdateTrailComet
 
 struct TrailPoint {
     float3 position;
@@ -6,21 +6,29 @@ struct TrailPoint {
 };
 
 RWStructuredBuffer<TrailPoint> _TrailBuffer;
-float3 _CometPosition;
+StructuredBuffer<float3> _LanternPositions;
+
 float _DeltaTime;
 int _PointsPerTrail;
+uint _TotalLanterns;
+int _HeadIndex;
+bool _ShouldSpawnNewPoint;
 
 [numthreads(64, 1, 1)]
 void UpdateTrailComet (uint3 id : SV_DispatchThreadID)
 {
-    // Тільки перший потік робить зсув
-    if (id.x != 0) return;
-
-    for (int i = _PointsPerTrail - 1; i > 0; i--) {
-        _TrailBuffer[i].position = _TrailBuffer[i-1].position;
-        _TrailBuffer[i].timeAlive = _TrailBuffer[i-1].timeAlive + _DeltaTime;
+    uint lanternIdx = id.x;
+    if (lanternIdx >= _TotalLanterns) return;
+    
+    uint offset = lanternIdx * (uint)_PointsPerTrail;
+    uint currentHeadGlobal = offset + (uint)_HeadIndex;
+    
+    if (_ShouldSpawnNewPoint) {
+        _TrailBuffer[currentHeadGlobal].position = _LanternPositions[lanternIdx];
+        _TrailBuffer[currentHeadGlobal].timeAlive = 0;
     }
-
-    _TrailBuffer[0].position = _CometPosition;
-    _TrailBuffer[0].timeAlive = 0;
+    
+    for (int j = 0; j < _PointsPerTrail; j++) {
+        _TrailBuffer[offset + j].timeAlive += _DeltaTime;
+    }
 }

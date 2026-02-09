@@ -9,7 +9,7 @@ Shader "AAA/Comet/CometSharpTrail"
 
     SubShader
     {
-        Tags { "RenderType"="Transparent" "Queue"="Transparent+1" "RenderPipeline" = "UniversalPipeline" }
+        Tags { "RenderType"="Transparent" "Queue"="Transparent+100" "RenderPipeline" = "UniversalPipeline" }
         
         Blend One One // Адитивне змішування (світіння)
         ZWrite Off
@@ -30,70 +30,62 @@ Shader "AAA/Comet/CometSharpTrail"
             StructuredBuffer<TrailPoint> _TrailBuffer;
             float _Width;
             float4 _Color;
-            int _PointsCount;
+            int _PointsPerTrail;
             float _LifeTime;
+            int _HeadIndex;
 
             struct Varyings {
                 float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
                 float alpha : TEXCOORD1;
             };
+
             //Varyings vert (uint vertexID : SV_VertexID)
-            Varyings vert (uint vertexID : SV_VertexID, uint instanceID : SV_InstanceID)
+           Varyings vert (uint vertexID : SV_VertexID, uint instanceID : SV_InstanceID)
             {
                 Varyings o;
-
-                // Розраховуємо зміщення для конкретного ліхтарика
-                // _PointsCount - це скільки точок в одному шлейфі (наприклад, 64)
-                uint offset = instanceID * (uint)_PointsCount;// 
-                
+                uint offset = instanceID * (uint)_PointsPerTrail;
+               
                 uint segmentIdx = vertexID / 6;
                 uint vertexInSegment = vertexID % 6;
+               
                 uint quadIndices[6] = {0, 1, 2, 2, 1, 3};
                 uint localIdx = quadIndices[vertexInSegment];
+                uint side = localIdx % 2;
+                int currentIdx = ((int)_HeadIndex - (int)segmentIdx - (int)(localIdx / 2) + (int)_PointsPerTrail) % (int)_PointsPerTrail;
+               
+                int nextIdxRel = ((int)_HeadIndex - (int)segmentIdx + 1 + (int)_PointsPerTrail) % (int)_PointsPerTrail;
+                int prevIdxRel = ((int)_HeadIndex - (int)segmentIdx - 1 + (int)_PointsPerTrail) % (int)_PointsPerTrail;
 
-                //uint pointIdx = segmentIdx + (localIdx / 2);
-                uint pointIdx = offset + segmentIdx + (localIdx / 2);
-                uint side = localIdx % 2; 
-
-                TrailPoint p = _TrailBuffer[pointIdx];
-                
-                // Напрямок між точками для розвороту стрічки
-                uint nextIdx = min(pointIdx + 1, (uint)_PointsCount - 1);
-                uint prevIdx = max((int)pointIdx - 1, 0);
-                float3 dir = normalize(_TrailBuffer[nextIdx].position - _TrailBuffer[prevIdx].position + float3(0, 0.001, 0));
-
-                // Білборд: дивимося на камеру
+                TrailPoint p = _TrailBuffer[offset + currentIdx];
+                TrailPoint pNext = _TrailBuffer[offset + nextIdxRel];
+                TrailPoint pPrev = _TrailBuffer[offset + prevIdxRel];
+               
+                float3 dir = normalize(pNext.position - pPrev.position + float3(0, 0.0001, 0));
+               
                 float3 viewDir = normalize(p.position - _WorldSpaceCameraPos);
                 float3 right = normalize(cross(dir, viewDir));
-
-                // КЛЮЧОВА ЛОГІКА ЗВУЖЕННЯ:
-                // Вираховуємо, наскільки "стара" ця точка відносно _LifeTime
+               
                 float lifeRatio = saturate(p.timeAlive / _LifeTime);
-                
-                // Чим старіша точка (чим далі вона від кульки), тим вона вужча (width -> 0)
-                // pow(..., 0.7) робить форму більш схожою на полум'я, а не на пряму лінію
-                float widthMultiplier = pow(1.0 - lifeRatio, 0.7);
-
-                // Якщо точка прожила свій термін, її ширина стає 0 (трикутник замикається)
+               
+                float fadeAlongTrail = 1.0 - ((float)segmentIdx / (float)_PointsPerTrail);
+                float widthMultiplier = pow(fadeAlongTrail, 0.7) * saturate(1.0 - lifeRatio);
+               
                 float3 worldPos = p.position + right * (side - 0.5f) * _Width * widthMultiplier;
 
                 o.positionCS = TransformWorldToHClip(worldPos);
-                o.uv = float2((float)pointIdx / _PointsCount, (float)side);
-                o.alpha = widthMultiplier; // Альфа також залежить від віку точки
+               
+                o.uv = float2((float)segmentIdx / (float)_PointsPerTrail, (float)side);
+                o.alpha = widthMultiplier;
 
                 return o;
             }
 
             half4 frag (Varyings i) : SV_Target
             {
-                // Маска для боків (UV.y від 0 до 1) - робить стрічку об'ємною
                 float sideMask = i.uv.y * (1.0 - i.uv.y) * 4.0;
-                
-                // Посилюємо яскравість біля "носа" (кульки)
                 float headGlow = pow(1.0 - i.uv.x, 2.0) * 0.5 + 0.5;
-
-                // Фінальний колір вогню
+                
                 float3 finalRGB = _Color.rgb * headGlow * 2.0;
                 float finalAlpha = i.alpha * sideMask;
 

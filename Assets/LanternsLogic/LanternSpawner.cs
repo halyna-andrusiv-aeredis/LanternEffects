@@ -15,7 +15,6 @@ public class LanternSpawner : MonoBehaviour
 
     private void Update()
     {
-        // Перевіряємо натискання клавіші
         bool keyPressed = false;
         
 #if ENABLE_INPUT_SYSTEM
@@ -35,13 +34,11 @@ public class LanternSpawner : MonoBehaviour
 
     private void SpawnLantern()
     {
-        // Створюємо лантерну на позиції спавнера
         GameObject lantern = Instantiate(lanternPrefab, transform.position, Quaternion.identity);
         
-        // Додаємо компонент LanternRising, якщо його немає
-        if (lantern.GetComponent<LanternRising>() == null)
+        if (lantern.GetComponent<Lantern>() == null)
         {
-            lantern.AddComponent<LanternRising>();
+            lantern.AddComponent<Lantern>();
         }
     }
 

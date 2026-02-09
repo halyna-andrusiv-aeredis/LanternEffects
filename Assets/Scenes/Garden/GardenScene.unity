@@ -4559,6 +4559,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 261652685120720540, guid: dc61ff82c76f8664e80a785410b57997, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3125272084571697429, guid: dc61ff82c76f8664e80a785410b57997, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4940809102157748614, guid: dc61ff82c76f8664e80a785410b57997, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.47
@@ -31356,6 +31364,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 261652685120720540, guid: dc61ff82c76f8664e80a785410b57997, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3125272084571697429, guid: dc61ff82c76f8664e80a785410b57997, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4940809102157748614, guid: dc61ff82c76f8664e80a785410b57997, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.23
@@ -52697,31 +52713,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7019485897165914674, guid: 8e5bed6b8dcfed240a38affefd9c58f6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.3225541
+      value: 0.471318
       objectReference: {fileID: 0}
     - target: {fileID: 7019485897165914674, guid: 8e5bed6b8dcfed240a38affefd9c58f6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.6563486
+      value: 1.0352601
       objectReference: {fileID: 0}
     - target: {fileID: 7019485897165914674, guid: 8e5bed6b8dcfed240a38affefd9c58f6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 11.416643
+      value: 6.532762
       objectReference: {fileID: 0}
     - target: {fileID: 7019485897165914674, guid: 8e5bed6b8dcfed240a38affefd9c58f6, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.05647636
+      value: -0.9824289
       objectReference: {fileID: 0}
     - target: {fileID: 7019485897165914674, guid: 8e5bed6b8dcfed240a38affefd9c58f6, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.0018165645
+      value: 0.07441557
       objectReference: {fileID: 0}
     - target: {fileID: 7019485897165914674, guid: 8e5bed6b8dcfed240a38affefd9c58f6, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.99705935
+      value: 0.17067151
       objectReference: {fileID: 0}
     - target: {fileID: 7019485897165914674, guid: 8e5bed6b8dcfed240a38affefd9c58f6, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.051767677
+      value: 0.0129254805
       objectReference: {fileID: 0}
     - target: {fileID: 7019485897165914677, guid: 8e5bed6b8dcfed240a38affefd9c58f6, type: 3}
       propertyPath: field of view
@@ -67979,6 +67995,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5589897565459708218, guid: 2d95e6d0cadfbf246b0da9fb906acb5e, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6903318355754322012, guid: 2d95e6d0cadfbf246b0da9fb906acb5e, type: 3}
       propertyPath: m_BoundingSphereOverride.w
       value: 0
@@ -68208,6 +68228,10 @@ PrefabInstance:
     - target: {fileID: 2989311497210550530, guid: 7e773b6ab3cbdac41957572856008d9c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5258414221950083881, guid: 7e773b6ab3cbdac41957572856008d9c, type: 3}
+      propertyPath: m_Shadows.m_Type
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8015719967117716218, guid: 7e773b6ab3cbdac41957572856008d9c, type: 3}
       propertyPath: m_Name
@@ -87942,6 +87966,77 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lanternPrefab: {fileID: 261652685120720540, guid: dc61ff82c76f8664e80a785410b57997, type: 3}
   spawnKey: 32
+--- !u!1 &1466397154
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1466397156}
+  - component: {fileID: 1466397155}
+  - component: {fileID: 1466397157}
+  m_Layer: 0
+  m_Name: TrailManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1466397155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1466397154}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0265f5e74734bb19d12f007991c3635, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trailCompute: {fileID: 7200000, guid: 0981e999d4374264b42a37a3326bd39d, type: 3}
+  trailMaterial: {fileID: 2100000, guid: ffcf1ffe4869445daa7dcece76393f37, type: 2}
+  pointsCount: 100
+  trailWidth: 1
+  lifeTime: 1
+  totalLanterns: 300
+  updateInterval: 0.05
+--- !u!4 &1466397156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1466397154}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -21.137321, y: 6.347519, z: 71.64444}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1466397157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1466397154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 888db7d214d954b48a52d32013e59ea3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trailCompute: {fileID: 7200000, guid: 044cfa82fafab814b93e910260fb81bd, type: 3}
+  trailMaterial: {fileID: 2100000, guid: e8245726a04aaf944a81bec705ceec8f, type: 2}
+  pointsCount: 120
+  trailWidth: 1
+  lifeTime: 5
+  totalLanterns: 300
+  updateInterval: 0.04
 --- !u!1001 &1466824738
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89564,12 +89659,32 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 274687516701147013, guid: fa483e9fdd9e7ed45aec98d5a36d083a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1427458454099411251, guid: fa483e9fdd9e7ed45aec98d5a36d083a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2957270336612541392, guid: fa483e9fdd9e7ed45aec98d5a36d083a, type: 3}
       propertyPath: m_Name
       value: Lantern_Paper_01_Prefab (4)
       objectReference: {fileID: 0}
     - target: {fileID: 2957270336612541392, guid: fa483e9fdd9e7ed45aec98d5a36d083a, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5522841102620116030, guid: fa483e9fdd9e7ed45aec98d5a36d083a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5522841102620116030, guid: fa483e9fdd9e7ed45aec98d5a36d083a, type: 3}
+      propertyPath: m_Shadows.m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6836067187863039224, guid: fa483e9fdd9e7ed45aec98d5a36d083a, type: 3}
+      propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -89832,6 +89947,10 @@ PrefabInstance:
     - target: {fileID: 4807816648876672304, guid: 7ba75e897c87228489e6819e0f8ba58e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5193962883695067527, guid: 7ba75e897c87228489e6819e0f8ba58e, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5193962883695067527, guid: 7ba75e897c87228489e6819e0f8ba58e, type: 3}
       propertyPath: m_BoundingSphereOverride.y
@@ -130286,6 +130405,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern
       objectReference: {fileID: 0}
+    - target: {fileID: 261652685120720540, guid: dc61ff82c76f8664e80a785410b57997, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4940809102157748614, guid: dc61ff82c76f8664e80a785410b57997, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.96
@@ -131881,3 +132004,4 @@ SceneRoots:
   - {fileID: 1996431148}
   - {fileID: 1623270965}
   - {fileID: 1451041420}
+  - {fileID: 1466397156}

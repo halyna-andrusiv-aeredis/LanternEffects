@@ -16,18 +16,29 @@ void UpdateTrailLantern (uint3 id : SV_DispatchThreadID)
     if (lIdx >= (uint)_TotalLanterns) return;
     uint offset = lIdx * (uint)_PointsPerTrail;
 
-    // Голова завжди слідує за ліхтариком
-    _TrailBuffer[offset].position = _LanternPositions[lIdx];
-    _TrailBuffer[offset].timeAlive = 0;
+    float3 currentPos = _LanternPositions[lIdx];
+    bool isActive = currentPos.y > -5000.0;
 
     if (_ShouldSpawnNewPoint) {
         for (int i = _PointsPerTrail - 1; i > 0; i--) {
             _TrailBuffer[offset + i].position = _TrailBuffer[offset + i - 1].position;
             _TrailBuffer[offset + i].timeAlive = _TrailBuffer[offset + i - 1].timeAlive;
         }
-    }
 
-    for (int j = 1; j < _PointsPerTrail; j++) {
+        if (isActive) {
+            _TrailBuffer[offset].position = currentPos;
+            _TrailBuffer[offset].timeAlive = 0;
+        } else {
+            _TrailBuffer[offset].timeAlive = 1000.0; 
+        }
+    } else {
+        if (isActive) {
+            _TrailBuffer[offset].position = currentPos;
+            _TrailBuffer[offset].timeAlive = 0;
+        }
+    }
+    
+    for (int j = 0; j < _PointsPerTrail; j++) {
         _TrailBuffer[offset + j].timeAlive += _DeltaTime;
     }
 }

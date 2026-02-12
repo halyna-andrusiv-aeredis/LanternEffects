@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LanternTrailController : MonoBehaviour
@@ -47,10 +48,13 @@ public class LanternTrailController : MonoBehaviour
         if (_trailBuffer == null) return;
 
         // Збір позицій ліхтариків
-        Lantern[] lanterns = Object.FindObjectsByType<Lantern>(FindObjectsSortMode.None);
+        List<Lantern> lanterns = LanternManager.Instance.GetLanterns();
         for (int i = 0; i < totalLanterns; i++) {
-            if (i < lanterns.Length) _positionsArray[i] = lanterns[i].transform.position;
-            else _positionsArray[i] = new Vector3(0, -10000, 0);
+            if (i < lanterns.Count && lanterns[i].gameObject.activeInHierarchy) {
+                _positionsArray[i] = lanterns[i].transform.position;
+            } else {
+                _positionsArray[i] = new Vector3(0, -10000, 0);
+            }
         }
         _posBuffer.SetData(_positionsArray);
 

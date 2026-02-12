@@ -121,5 +121,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44f92795adb7e704abcfd86ef32936a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  riseSpeed: 1
-  lifetime: 100
+  riseSpeed: 2
+  lifetime: 15
+  _lifetimeOffset: 2

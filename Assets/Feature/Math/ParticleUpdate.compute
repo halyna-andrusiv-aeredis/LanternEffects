@@ -1,0 +1,30 @@
+#pragma kernel CSUpdate
+
+struct Particle {
+    float3 pos;
+    float3 vel;
+    float life;
+    float speedMult;
+};
+
+RWStructuredBuffer<Particle> _Particles;
+float _DeltaTime;
+int _MaxParticles;
+
+[numthreads(64, 1, 1)]
+void CSUpdate (uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_MaxParticles) return;
+    
+    Particle p = _Particles[id.x];
+    
+    if (p.life > 0) {
+        p.pos += p.vel * p.speedMult * _DeltaTime;
+        p.vel.y -= 0.5 * _DeltaTime; 
+        p.life -= _DeltaTime;
+        
+        _Particles[id.x] = p;
+    }
+}
+
+
